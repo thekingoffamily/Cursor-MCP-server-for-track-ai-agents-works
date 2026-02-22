@@ -1,0 +1,26 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__
+*.py[cod]
+*$py.class
+venv
+.venv
+env
+
+# Node
+dashboard/node_modules
+dashboard/dist
+
+# Environment (передаётся через compose)
+.env
+.env.*
+!.env.example
+
+# IDE, logs, misc
+.vscode
+.idea
+*.log
+.DS_Store

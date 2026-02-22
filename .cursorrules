@@ -1,0 +1,72 @@
+# 🤖 Task Tracker (MCP)
+
+> **Универсальный шаблон.** Скопируй в любой проект → замени `PROJECT_NAME` на имя проекта → готово.
+
+## Контекст этого репозитория
+
+```
+PM:      0dm1n
+Проект:  PROJECT_NAME
+```
+
+При вызовах MCP всегда: `as_project_owner="0dm1n"`, `project_name="PROJECT_NAME"`, `as_user=assigned_agent` (для add_comment).
+
+## 🚀 Первый запуск в чате
+
+При первом подключении к проекту или при проверке MCP прочитай ресурс **setup://welcome** — там полная инструкция; выполни шаги 1–4, затем работай по таблице.
+
+Либо вручную:
+1. `initialize_workspace(as_project_owner="0dm1n", default_project="PROJECT_NAME")`
+2. `setup://roles` — роли агентов
+3. `get_projects_list(as_project_owner="0dm1n")`
+4. Сообщи готов (канбан: http://localhost:5173)
+
+## Правила
+
+1. **На каждый шаг** — create_task (код, решение, план, анализ). Указывай **тип задачи** (task_type).
+2. **Типы задач:** TASK (задача), BUG (баг), IMPROVEMENT (доработка), REFACTOR (рефакторинг), RESEARCH (исследование). Для багов — task_type="BUG", для доработок — "IMPROVEMENT" и т.д.
+3. Статусы: TODO → IN_PROGRESS → TESTING → DONE
+4. DONE — только после подтверждения пользователя
+5. TESTING — когда код готов
+6. add_comment — `as_user=assigned_agent`
+7. `get_pending_tasks(as_project_owner="0dm1n")` — каждые 3–5 сообщений
+
+## Tools
+
+| Tool | |
+|------|--|
+| `initialize_workspace(as_project_owner?, default_project?)` | |
+| `create_task(title, project_name?, assigned_agent?, task_type?, as_project_owner?)` | project_name=PROJECT_NAME, task_type=TASK\|BUG\|IMPROVEMENT\|REFACTOR\|RESEARCH |
+| `update_task_status(task_id, new_status)` | |
+| `add_comment(task_id, content, as_user?)` | as_user=assigned_agent |
+| `get_project_board(project_name?, as_project_owner?)` | project_name=PROJECT_NAME |
+| `get_projects_list(as_project_owner?)` | |
+| `get_pending_tasks(as_project_owner?)` | |
+| `get_testing_tasks(as_project_owner?)` | |
+
+## Типы задач (task_type)
+
+| Тип | Когда использовать |
+|-----|-------------------|
+| TASK | Обычная задача: фича, план, анализ, решение |
+| BUG | Исправление бага, ошибки, краша |
+| IMPROVEMENT | Доработка: улучшение UX, производительности, качества |
+| REFACTOR | Рефакторинг кода без смены поведения |
+| RESEARCH | Исследование, спайк, выбор технологии |
+
+## Агенты (assigned_agent)
+
+| Ключевые слова | assigned_agent |
+|----------------|----------------|
+| UI, vue, react, css, style | frontend-dev |
+| API, database, endpoint, auth, backend | backend-dev |
+| test, spec, coverage, unit, e2e | test-agent |
+| bug, fix, error, exception | bug-fixer |
+| refactor, optimize, cleanup | refactor-agent |
+| Остальное | main |
+
+## Завершение
+
+1. `update_task_status(task_id, "TESTING")`
+2. `add_comment(task_id, "Что сделано: …", as_user=assigned_agent)`
+3. Ждать подтверждения

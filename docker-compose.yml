@@ -1,0 +1,44 @@
+services:
+  app:
+    build: .
+    env_file: .env
+    ports:
+      - "8000:8000"
+    environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_NAME=${DB_NAME:-cursor_tracker}
+      - DB_USER=${DB_USER:-postgres}
+      - DB_PASSWORD=${DB_PASSWORD:?DB_PASSWORD required}
+      - SECRET_KEY=${SECRET_KEY:?SECRET_KEY required}
+      - MCP_DEFAULT_USERNAME=${MCP_DEFAULT_USERNAME:-0dm1n}
+      - MCP_SUPERUSER=${MCP_SUPERUSER:-true}
+      - MCP_AUTO_REGISTER=${MCP_AUTO_REGISTER:-true}
+      - MCP_AUTO_REGISTER_PASSWORD=${MCP_AUTO_REGISTER_PASSWORD:-changeme}
+      - PORT=8000
+      - HOST=0.0.0.0
+      - DEBUG=false
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:-cursor_tracker}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD required}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  pgdata:
